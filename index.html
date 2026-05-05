@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A Netrouting hosting post generator that creates natural Reddit title and description drafts."
+    />
+    <title>Netrouting Post Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell" aria-labelledby="app-title">
+      <section class="console" aria-label="Netrouting Reddit post generator">
+        <div class="status-rail" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <header class="hero">
+          <p class="eyebrow">Netrouting content desk</p>
+          <div class="hero-grid">
+            <h1 id="app-title">Hosting post generator</h1>
+            <p>
+              Create natural Reddit drafts about VPS, dedicated servers, bare
+              metal, cloud compute, and hosting at Netrouting. Each click keeps
+              the session fresh without repeating the same title and body pair.
+            </p>
+          </div>
+        </header>
+
+        <div class="control-strip">
+          <button class="primary-button" id="generateButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4v6h6" />
+              <path d="M20 20v-6h-6" />
+              <path d="M20 9a8 8 0 0 0-14.9-3" />
+              <path d="M4 15a8 8 0 0 0 14.9 3" />
+            </svg>
+            Generate New Post
+          </button>
+          <div class="counter" id="counter" aria-live="polite">0 generated</div>
+        </div>
+
+        <section class="field-block" aria-labelledby="title-label">
+          <div class="field-heading">
+            <div>
+              <span class="field-kicker">Title</span>
+              <h2 id="title-label">Post Title</h2>
+            </div>
+            <button class="copy-button" type="button" data-copy="title">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              Copy Title
+            </button>
+          </div>
+          <textarea id="postTitle" readonly rows="2" spellcheck="false"></textarea>
+        </section>
+
+        <section class="field-block" aria-labelledby="description-label">
+          <div class="field-heading">
+            <div>
+              <span class="field-kicker">Body</span>
+              <h2 id="description-label">Post Description</h2>
+            </div>
+            <button class="copy-button" type="button" data-copy="description">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              Copy Description
+            </button>
+          </div>
+          <textarea id="postDescription" readonly rows="9" spellcheck="false"></textarea>
+        </section>
+
+        <button class="wide-copy" type="button" data-copy="both">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 4h8l4 4v12H8z" />
+            <path d="M16 4v4h4" />
+            <path d="M4 8v12h12" />
+          </svg>
+          Copy Title + Description
+        </button>
+
+        <aside class="notes" aria-label="Posting requirements">
+          <div>
+            <h2>Requirements</h2>
+            <ul>
+              <li>Your Reddit account must be at least 7 days old</li>
+              <li>Your Reddit account must have 50+ karma</li>
+              <li>No new Reddit accounts, posts may be removed automatically</li>
+            </ul>
+          </div>
+          <div>
+            <h2>How to post</h2>
+            <ol>
+              <li>Click Copy Title and paste it as the Reddit post title</li>
+              <li>Click Copy Description and paste it as the post body</li>
+              <li>Post it on your Reddit profile page</li>
+              <li>Review the text once before publishing</li>
+            </ol>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
